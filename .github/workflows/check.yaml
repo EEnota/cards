@@ -1,0 +1,23 @@
+name: Проверка карточек
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest -v
+      - run: docker build -t kartochki:ci .
+      - run: |
+          set -eu
+          container=$(docker run -d kartochki:ci)
+          trap 'docker logs "$container"; docker rm -fv "$container"' EXIT
+          for _ in $(seq 1 15); do
+            if docker exec "$container" python -c "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8000/api/health',timeout=2).status == 200"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

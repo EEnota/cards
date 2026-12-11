@@ -1,0 +1,6 @@
+data
+__pycache__
+.git
+.github
+test_app.py
+README.md

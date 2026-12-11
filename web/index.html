@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточки — повторение конспектов</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar"><strong>Карточки</strong><span>Учебная колода</span></div></header>
+  <main class="wrap">
+    <div class="intro"><h1>Повторение конспектов</h1><p>Соберите вопросы по теме и проверяйте себя по одному.</p></div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="study-title">
+        <h2 id="study-title">Повторение</h2>
+        <p id="stats"></p><progress id="progress" value="0" max="1" aria-label="Прогресс"></progress>
+        <div class="flash"><p id="question">Колода пока пуста</p><p id="answer" hidden></p></div>
+        <div id="actions" class="row" hidden>
+          <button id="reveal">Показать ответ</button>
+          <button id="learn" class="secondary" disabled>Запомнил</button>
+          <button id="next" class="secondary">Пропустить</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="create-title">
+        <h2 id="create-title">Новые карточки</h2>
+        <form id="manual">
+          <label for="q">Вопрос</label><input id="q" maxlength="200" required placeholder="Что нужно запомнить?">
+          <label for="a">Ответ</label><input id="a" maxlength="800" required placeholder="Короткое объяснение">
+          <button>Добавить карточку</button>
+        </form>
+        <details id="ai"><summary>Подготовить карточки с ИИ</summary>
+          <label for="notes">Фрагмент конспекта</label><textarea id="notes" rows="3" maxlength="4000"></textarea>
+          <button type="button" class="secondary" id="make">Подготовить промпт</button>
+          <div id="prompt-panel" hidden>
+            <label for="prompt">Скопируйте запрос в чат с ИИ</label><textarea id="prompt" rows="4" readonly></textarea>
+          </div>
+          <form id="import">
+            <label for="json">Ответ ИИ в формате JSON</label><textarea id="json" rows="4" required placeholder='[{"question":"…","answer":"…"}]'></textarea>
+            <button type="button" class="secondary" id="preview">Проверить и показать</button>
+            <ul id="preview-list" hidden></ul>
+            <button id="save-import" hidden>Импортировать</button>
+          </form>
+        </details>
+      </section>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section class="panel library"><h2>Все карточки</h2><ul id="cards"></ul></section>
+  </main>
+</body>
+</html>
